@@ -26,7 +26,7 @@ import {
   useWorkspaces,
 } from '@/lib/hooks';
 import { api, json } from '@/lib/api';
-import { shortDate } from '@/lib/utils';
+import { dateInputValue, shortDate } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field, Empty, ErrorState, Loading } from '@/components/ui/common';
@@ -43,7 +43,7 @@ export function ProjectForm({ project, onClose }: { project?: Project; onClose: 
       description: project?.description || '',
       status: project?.status || 'active',
       priority: project?.priority || 'medium',
-      dueDate: project?.dueDate?.slice(0, 10) || '',
+      dueDate: dateInputValue(project?.dueDate),
       color: project?.color || 'violet',
       members: project?.members || [],
     },

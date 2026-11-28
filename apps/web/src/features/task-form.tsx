@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/common';
 import { useWorkspaceId, useMembers, useList } from '@/lib/hooks';
 import { api, json } from '@/lib/api';
+import { dateInputValue } from '@/lib/utils';
 import type { Task, Project } from '@/lib/types';
 interface Values {
   title: string;
@@ -51,7 +52,7 @@ export function TaskForm({
       priority: task?.priority || 'medium',
       projectId: task?.projectId || projectId || '',
       assigneeId: task?.assigneeId || '',
-      dueDate: task?.dueDate?.slice(0, 10) || '',
+      dueDate: dateInputValue(task?.dueDate),
     },
   });
   const mutation = useMutation({
