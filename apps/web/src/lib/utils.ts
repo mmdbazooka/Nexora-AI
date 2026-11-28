@@ -11,6 +11,15 @@ export function initials(name: string) {
     .join('')
     .toUpperCase();
 }
+export function dateInputValue(date?: string | null) {
+  if (!date) return '';
+  const local = new Date(date);
+  if (Number.isNaN(local.getTime())) return '';
+  const year = String(local.getFullYear()).padStart(4, '0');
+  const month = String(local.getMonth() + 1).padStart(2, '0');
+  const day = String(local.getDate()).padStart(2, '0');
+  return [year, month, day].join('-');
+}
 export function shortDate(date?: string | null) {
   return date
     ? new Date(date).toLocaleDateString('en', { month: 'short', day: 'numeric' })
